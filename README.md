@@ -43,10 +43,46 @@ My main inspiration for the controls as Genshin is a very large game with an ext
 
 ## Development
 
+### Sword mechanics
+
+The first thing I focused on was the sword mechanics of the player, I recreated the base unreal Animation Blueprint in its entirity so that I could change the idle and walking animation while still having the original Animation Blueprint as a reference to any later changes I'd like to make rather than just ultering the base one. I ended up keeping the same walking animation as the base animation but I changed the Idle animation to an animation I sourced from mixamo. I also split the player's animation and the enemy animation from each other so that I can add animations the player needs without causing issues within the enemy animations. Within the player's input I created an input action for sword swinging that when pressed will randomise a number between 1 and 4 and from that pick the animation that will play upon swinging, each animation has a blueprint class called sword event that within the animation will trigger a line trace during the time the sword would be in a position where it's overlapping with an enemy, when the animation ends the line trace ends. This entire method I reused from a previous game I made, momentarily I gave up this idea for a box collision hitbox instead but I noticed that made it much harder to register what the sword was hitting and when so I switched back to the line trace method instead. To let the line trace work I had to go into the sword mesh I used (sourced from fab) and add sockets for the start and the end of the sword so the line trace can as use as reference for where it should start and end. 
+
+The original Animation blueprint provided by Unreal:
+
+![](images/Original%20animation.png)
+
+The Animation blueprint i recreated and duplicated seperate for the player and enemy:
+
+![](images/New%20animations.png)
+
+The animation triggered changing depending on a random variable:
+
+![](images/animationchangeonvariable.png)
+
+The linetrace to damage enemies:
+
+![](images/thelinetrace.png)
+
+I used a tutorial to learn how to have the player move with an animation that physically moves however that made me run into an issue where the animation wasnt rotated correctly. I tried to find fixes on how to have the animation rotate correctly but nothing helped, not even rotating it within unreal, so I settled on the animations not locking the player and physically moving them and instead the player can move to readjust during the animation, it looks more janky but its easier to use than an animation that rotates incorrectly.
+
+The video I used as help to lock the animation that I didnt end up sticking to:
+
+Convert Any Animation to In-Place in Unreal Engine – Generic Root Motion Fix Tutorial - YouTube (s.d.) At: https://www.youtube.com/watch?v=IgTR_jA1cFU&list=PLAb6tdiMqTow&index=3 (Accessed  29/11/2026).
+
+### Enemy Ai
+
+I then worked on the enemy ai for the boss enemy, I reused the method for the enemy seeing and hearing from previous games I made. I added a pawn sensing that registered when the enemy sees the player it will update the player position within the enemies behaviour tree and set the enemy to attack mode, where they will move up to the player and attack them, as well as a focus target Blueprint Base before the attack to the let the enemy turn correctly towards the player, and to clear the focus before attacking again. I recreated the hearing system from my other game, where if the player walks into the enemies hearing range, the enemy will head towards the position they last heard the player and investigate it, once they arrive there they clear that value and continue back to what they were doing prior. The way the hearing updates is cause I added a noise event when the player moves.
+
+The pawnsensing updating variable so the enemy sees the player:
+
+![](images/updatedonseeingplayer.png)
+
+To further develop the enemy boss I searched up tutorials and used a tutorial to have the enemy circle and strafe the player for a certain amount of time before attacking, as well as patrol around before the player arrives and triggers the fight. The tutorial taught me how to use an enum to store four different movement speeds for the enemy and create a behaviour tree task that I can choose what movement speed the enemy has a certain amount of time. 
+
+
 
 - The AI, Aka patrolling, attacking, hearing, seeing, dodging
 - Wall jumping and altering it to be from wall to wall instead up of up the wall
-- Sword swinging, the switch between animations, recreating the Animation Blueprint entirely for new animations with swords as well as the minor issue with using AsThirdCharacter instead of AsCharacter. As well as issues with rotation of the animations
 - Rail grinding, the original version, how i wanted to do physics based, the new rail grinding and how i did it automated instead. Reverse rails, and circle rails
 - Death plane
 - Timer and the health bar
@@ -54,6 +90,7 @@ My main inspiration for the controls as Genshin is a very large game with an ext
 - Exploration of the mobile controls in different test files to learn that there's a built in system to make it easier and connect button presses to different mechanics
 - Dashing mechanic
 - Tried to target lock but the videos i used didnt give me the desired effect i wanted so i gave up
+- Health display
 
 
 [Ofc show all the youtube tutorials i used]
@@ -61,3 +98,7 @@ My main inspiration for the controls as Genshin is a very large game with an ext
 ## What could have been done better
 
 ## Sources
+
+All the videos:
+
+Convert Any Animation to In-Place in Unreal Engine – Generic Root Motion Fix Tutorial - YouTube (s.d.) At: https://www.youtube.com/watch?v=IgTR_jA1cFU&list=PLAb6tdiMqTow&index=3 (Accessed  29/11/2026).
