@@ -27,19 +27,56 @@ Created by SEGA, 2023 December 5th, for the apple arcade.
 
 Dream Team served as inspiration to how I could myself translate a platformer game to fit a mobile phone instead of a platformer for the computer. It gives me a realistic idea of what mechanics can be included into a mobile platformer game, as mobile phones have less space for buttons compare to playing on pc where you have an entire keyboard of buttons for mechanics. Dream team's general vibe is also what inspired me to set my game on clouds in the sky with that general aesthetic. Dream team also has boss fights at the end of two stages that inspired me to have an ending boss fight in my game but instead have it the end of every stage.
 
+Link to the game of the App store:
+
+Sonic Dream Team App - App Store (s.d.) At: https://apps.apple.com/us/app/sonic-dream-team/id1609094795 (Accessed  29/11/2026).
+
 ### Sonic Adventure 2
 
-SEGA - 2001 June 23rd
-This is the game that saved the franchise from bankrupcy, it's a very extensive 3D Platformer than while can be linear you stray off the main path to find different ways to explore the levels. Mainly focused on Sonic's and Shadow's levels of the game as they are speed based platformer. Inspiration for rail grinding and what elements to include into the game. 
+Created by SEGA, 2001 June 23rd, for the Dreamcast, Gamecube and PC.
+
+Sonic adventure 2 is a very extensive 3D Platformer where while it can be linear, you can also stray off the main path to find different ways to explore the levels. I mainly focused on Sonic's and Shadow's stages in the game as they mainly are the 3D platformer I am trying to acheieve. Sonic Adventure 2 inspired me with the rail mechanics, I originally wanted my rails to be as dynamic and reliant on players input as Sonic Adventure 2 but it was really hard to recreate so I instead went for a more automatic type of rail like with Sonic Frontiers. It also inspired me for the ending main screens for the rank screens and timer, timing how long it took the player to get through the stage. Sonic Adventure 2 has two stages called Final Chase and Final Rush that heavily rely on rails, switching rails and rails mechanics which really inspired me on the level design of myr ails in my game. In this game there's also air dashing that I wanted to recreate in my game. 
+
+Link to the game on steam:
+
+Save 50% on Sonic Adventure 2 on Steam (s.d.) At: https://store.steampowered.com/app/213610/Sonic_Adventure_2/ (Accessed  29/11/2026).
+
 
 ### Sonic Froniters
 
-SEGA - 2022
-Majorly my inspiration for rail grinding as momentum based rain grinding was hard to find examples for so i instead went for the more autimated version of rail grinding like in this game.
+Created by SEGA, November 8th 2022 for PC, Nintendo Switch, PS4/5, Xbox One/Series X/S
+
+As I mentioned in the Sonic Adventure 2 section, Frontiers inspired me more on the automatic rail grinding instead, where if Sonic jumps onto a rail he maintains the same speed no matter if the rail changes direction or goes up or goes down. In Frontiers trying to move, doesnt alter the speed on the rail, the only thing that changes the rail speed is the speed you enter on it or boosting but this is not something I recreated in my game. 
+
+Link to the game on Steam:
+
+Save 75% on Sonic Frontiers on Steam (s.d.) At: https://store.steampowered.com/app/1237320/Sonic_Frontiers/ (Accessed  29/11/2026).
+
+
+### Sonic Unleashed
+
+Created by Sega, November 18th 2008 for PS2, WII and Xbox 360.
+
+I am mainly focusing on the HD version of Sonic Unleashed (which is the Xbox 360 version) as the other two consoles have a drastictally different gameplay to this version. Unleashed really inspired me with the pole movement Sonic can do, he can climb up rails and slide down them and there are platformer segments where you are required to jump between poles to get the next area and I was inspired to recreate that. Unleashed like many other sonic games have also set camera angles that trigger depending on where what part of the stage you are on, which I also wanted to recreate, as well as question mark triggers that if you walk into will tell you how to play the game if you are new to the game, but you can also avoid if you aren't new to the game, so the mechanic tutorials are not forced onto you. 
+
+Link to the wiki as the game is not on steam:
+
+Sonic Unleashed - Wikipedia (s.d.) At: https://en.wikipedia.org/wiki/Sonic_Unleashed (Accessed  29/11/2026).
+
 
 ### Genshin Impact
-Hoyoverse - 2020 - The present
-My main inspiration for the controls as Genshin is a very large game with an extensive amount of mechanics and abilities between every character, and it is a good example to see how to balance controls and switch when needed to have all mechanics be available on mobile. As well as a very good example of optimization on mobile as the game is very large and yet runs on most mobile phones (with the only major limitor being phone space).
+
+Hoyoverse, September 28th 2020 till the present
+
+My main inspiration for the controls was Genshin as Genshin is a very large and extensive game with plentiful of different controls and menus. When playign the game as one character, on screen you have 10 different menus you can access, the chat, the moving joystick, 3 different attack buttons, a jumping button and sprinting button, as well as an item button and the choice to switch between characters on the side. Thats alot of buttons to fit onto just one mobile screen, nothing can compete with each other, get in the way of other buttons and it has to be intutive to the player on what to click and yet, it works. 
+
+![](images/genshinmenuexample.png)
+
+Everything on screen is accessible, the menus are small at the top with indicative icons, the characters are on the right which allows the player to switch between characters quickly with the same hand that you would then click attack buttons or the running buttons, allowing your other hand to be entire dedicated to movement. It's able to display everything clearly despite the sheer amount of ui elements there has to be for such a complicated game and this really inspired me on how to work around having multiple buttons for my game and how to organise the buttons so they are accessible while having more mechanics than average. 
+
+Link to Genshin impact's website:
+
+Hour of Ruin (s.d.) At: https://genshin.hoyoverse.com/en/ (Accessed  29/11/2026).
 
 ## Development
 
@@ -135,6 +172,7 @@ WALL JUMP in 5 Minutes | Unreal Engine 5.6 (BLACK OPS 7) - YouTube (s.d.) At: ht
 ### Rail grinding
 
 
+
 - Rail grinding, the original version, how i wanted to do physics based, the new rail grinding and how i did it automated instead. Reverse rails, and circle rails
 - Death plane
 - Timer and the health bar
@@ -153,3 +191,43 @@ WALL JUMP in 5 Minutes | Unreal Engine 5.6 (BLACK OPS 7) - YouTube (s.d.) At: ht
 All the videos:
 
 Convert Any Animation to In-Place in Unreal Engine – Generic Root Motion Fix Tutorial - YouTube (s.d.) At: https://www.youtube.com/watch?v=IgTR_jA1cFU&list=PLAb6tdiMqTow&index=3 (Accessed  29/11/2026).
+
+Smart Enemy AI | (Part 4: EQS) | Tutorial in Unreal Engine 5 (UE5) - YouTube (s.d.) At: https://www.youtube.com/watch?v=Oy_LojjRiWo&t=2621s (Accessed  29/11/2026).
+
+Smart Enemy AI | (Part 2: Patrolling & States) | Tutorial in Unreal Engine 5 (UE5) - YouTube (s.d.) At: https://www.youtube.com/watch?v=WFV5IewGks8&t=2844s (Accessed  29/11/2026).
+
+WALL JUMP in 5 Minutes | Unreal Engine 5.6 (BLACK OPS 7) - YouTube (s.d.) At: https://www.youtube.com/watch?v=fl1FuoawDB8&list=PLAb6tdiMqTow&index=14 (Accessed  29/11/2026).
+
+(46) Unreal Engine 5 Tutorial - Rial Grinding Part 2: Movement on Rail - YouTube (s.d.) At: https://www.youtube.com/watch?v=_Zs68xTfzgM&list=PLAb6tdiMqTow&index=16 (Accessed  29/11/2026).
+
+(46) Unreal Engine 5 Tutorial - Rail Grinding Part 3: Leaving the Rail - YouTube (s.d.) At: https://www.youtube.com/watch?v=E-8axncioWc&list=PLAb6tdiMqTow&index=17 (Accessed  29/11/2026).
+
+(46) Unreal Engine 5 Tutorial - Rail Grinding Part 1: Making a Spline Rail - YouTube (s.d.) At: https://www.youtube.com/watch?v=KLhWs-nPyA8&list=PLAb6tdiMqTow&index=15 (Accessed  29/11/2026).
+
+(46) Unreal Engine 5 Tutorial - Air Dash - YouTube (s.d.) At: https://www.youtube.com/watch?v=eTG0fmNsRBA&list=PLAb6tdiMqTow&index=2 (Accessed  29/11/2026).
+
+(46) UE5 l Sparkling Particle l Niagara VFX Tutorial l Unreal Engine 5 - YouTube (s.d.) At: https://www.youtube.com/watch?v=pLTqtM-D0ZU&list=PLAb6tdiMqTow&index=11 (Accessed  29/11/2026).
+
+(46) Target Lock System | (Part 1: Soft Lock) | Tutorial in Unreal Engine 5 (UE5) - YouTube (s.d.) At: https://www.youtube.com/watch?v=yER356S7Zjo&list=PLAb6tdiMqTow&index=5 (Accessed  29/11/2026).
+
+(46) Smart Enemy AI | (Part 1: Behavior Trees) | Tutorial in Unreal Engine 5 (UE5) - YouTube (s.d.) At: https://www.youtube.com/watch?v=-t3PbGRazKg&list=PLAb6tdiMqTow&index=6 (Accessed  29/11/2026).
+
+(46) How To Move On Poles (Part 1: Movement) | Unreal Engine 5 - YouTube (s.d.) At: https://www.youtube.com/watch?v=vF09iTfHUWs&list=PLAb6tdiMqTow&index=35 (Accessed  29/11/2026).
+
+(46) How To Make A Volume Audio Setting Menu In Unreal Engine 5 ( With Save and Load ) - YouTube (s.d.) At: https://www.youtube.com/watch?v=6wgDg-Eivf4&list=PLAb6tdiMqTow&index=40 (Accessed  29/11/2026).
+
+(46) How to Make a Simple Turret in Unreal Engine 5 - YouTube (s.d.) At: https://www.youtube.com/watch?v=x5k1gcJ7zi8&list=PLAb6tdiMqTow&index=37 (Accessed  29/11/2026).
+
+(46) How to Make a Grind Rail 2 | #ue5 - YouTube (s.d.) At: https://www.youtube.com/watch?v=SNngF2n_j4g&list=PLAb6tdiMqTow&index=33 (Accessed  29/11/2026).
+
+(46) How to Make a Grind Rail - Ratchet & Clank Inspired | Unreal Engine - YouTube (s.d.) At: https://www.youtube.com/watch?v=mpdDmM-a3Mk&list=PLAb6tdiMqTow&index=34 (Accessed  29/11/2026).
+
+(46) How to Make a Floating Healthbar | Unreal Engine 5 Tutorial - YouTube (s.d.) At: https://www.youtube.com/watch?v=d49NSGcbLek&list=PLAb6tdiMqTow&index=44 (Accessed  29/11/2026).
+
+(46) How To Make A Enemy Target/Lock On System In Unreal Engine 5 - YouTube (s.d.) At: https://www.youtube.com/watch?v=c65W1AxMkZg&list=PLAb6tdiMqTow&index=4 (Accessed  29/11/2026).
+
+(46) How To Make & Trigger A Moving Platform | Unreal Engine 5 Tutorial - YouTube (s.d.) At: https://www.youtube.com/watch?v=g9aJtZURFug&list=PLAb6tdiMqTow&index=36 (Accessed  29/11/2026).
+
+(46) How To Implement Key Rebinding (Unreal Engine 5 Tutorial) - YouTube (s.d.) At: https://www.youtube.com/watch?v=iUj7VUBVHKM&list=PLAb6tdiMqTow&index=39 (Accessed  29/11/2026).
+
+(46) Convert Any Animation to In-Place in Unreal Engine – Generic Root Motion Fix Tutorial - YouTube (s.d.) At: https://www.youtube.com/watch?v=IgTR_jA1cFU&list=PLAb6tdiMqTow&index=3 (Accessed  29/11/2026).
