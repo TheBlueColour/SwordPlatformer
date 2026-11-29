@@ -6,14 +6,26 @@
 
 ## General Concept
 
-I wanted to create a game that would be both suitable for pc and mobile, and I was inspired by Sonic the Hedgehog so I wanted to create a 3D Platformer with a twist. It would be a 3D platformer that includes the player having a sword and at the end of a stage the player will fight a boss with a sword to end the stage. I want the game to include, wall jumping, springs, rails, enemies, moving platforms etc. things that really define the 3D platformer genre.
+I wanted to create a game that would be both suitable for pc and mobile, and I was inspired by Sonic the Hedgehog so I settled on a 3D Platformer with a twist. It would be a 3D platformer that includes the player having a sword and at the end of a stage the player will fight a boss with a sword to end the stage. I want the game to include, wall jumping, springs, rails, enemies, moving platforms etc. things that really define the 3D platformer genre. The vague plot concept I thought of for the game was that the player is a swordsman who has recently died but they has unfinished buisness protecting their city so they are making their way out of heaven, regaining their soul pieces by fighting other swordsmen to come back alive. 
+
+Things I'd like to include:
+- Wall Jumping
+- Springs
+- Rails
+- Enemies
+- Moving Platforms 
+- Sword swinging
+- Puzzles
+
+etc.
 
 ## Inspirations
 
 ### Sonic Dream Team
 
-SEGA - 2023 December 5th
-Inspiration for vibes, as also a mobile centered game for Apple Arcade, therefore I can take inspiration on what the game has and what it think is suitable for a 3D Mobile game.
+Created by SEGA, 2023 December 5th, for the apple arcade.
+
+Dream Team served as inspiration to how I could myself translate a platformer game to fit a mobile phone instead of a platformer for the computer. It gives me a realistic idea of what mechanics can be included into a mobile platformer game, as mobile phones have less space for buttons compare to playing on pc where you have an entire keyboard of buttons for mechanics. Dream team's general vibe is also what inspired me to set my game on clouds in the sky with that general aesthetic. Dream team also has boss fights at the end of two stages that inspired me to have an ending boss fight in my game but instead have it the end of every stage.
 
 ### Sonic Adventure 2
 
@@ -30,6 +42,7 @@ Hoyoverse - 2020 - The present
 My main inspiration for the controls as Genshin is a very large game with an extensive amount of mechanics and abilities between every character, and it is a good example to see how to balance controls and switch when needed to have all mechanics be available on mobile. As well as a very good example of optimization on mobile as the game is very large and yet runs on most mobile phones (with the only major limitor being phone space).
 
 ## Development
+
 
 - The AI, Aka patrolling, attacking, hearing, seeing, dodging
 - Wall jumping and altering it to be from wall to wall instead up of up the wall
