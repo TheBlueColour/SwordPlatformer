@@ -79,16 +79,67 @@ The pawnsensing updating variable so the enemy sees the player:
 
 To further develop the enemy boss I searched up tutorials and used a tutorial to have the enemy circle and strafe the player for a certain amount of time before attacking, as well as patrol around before the player arrives and triggers the fight. The tutorial taught me how to use an enum to store four different movement speeds for the enemy and create a behaviour tree task that I can choose what movement speed the enemy has a certain amount of time. 
 
+Example of being able to change the enemies speed based on what enum I pick:
+![](images/SpeedEnum.png)
+
+The tutorial also taught me how to use EQS that calculates where the enemy should move, with this I was able to follow the tutorial to create a circle around the player for the enemy to pick the closest points in the circle to move to strafe around the player.
+
+The EQS that calculates the circle positions around the player:
+
+![](images/TheEQS.png)
+
+Example of the EQS circle around the player:
+
+![](images/Exampleoftheeqs.png)
+
+The tutorial also taught me that I can assign the enemy a patrol route to walk down, you can make the patrol route they will walk down a editable instance so within the editor you can assign which patrol route in the world the enemy will be using. Within the behaviour tree tells the enemy to get the patrol route and get the next spline points for the enemy to walk to before incrementing the spline point the enemy should go to. 
+
+Example of the patrol route code:
+
+![](images/The%20patrol%20route.png)
+
+The video I used to make sure the seeing and walking that I was creating from my previous game, worked as intended:
+
+Smart Enemy AI | (Part 1: Behavior Trees) | Tutorial in Unreal Engine 5 (UE5) - YouTube (s.d.) At: https://www.youtube.com/watch?v=-t3PbGRazKg&list=PLAb6tdiMqTow&index=6 (Accessed  29/11/2026).
 
 
-- The AI, Aka patrolling, attacking, hearing, seeing, dodging
-- Wall jumping and altering it to be from wall to wall instead up of up the wall
+The videos that I used as a tutorial for the rest of the enemy ai code:
+
+Smart Enemy AI | (Part 2: Patrolling & States) | Tutorial in Unreal Engine 5 (UE5) - YouTube (s.d.) At: https://www.youtube.com/watch?v=WFV5IewGks8&t=2844s (Accessed  29/11/2026).
+
+Smart Enemy AI | (Part 4: EQS) | Tutorial in Unreal Engine 5 (UE5) - YouTube (s.d.) At: https://www.youtube.com/watch?v=Oy_LojjRiWo&t=2621s (Accessed  29/11/2026).
+
+
+### Player mechanics
+
+I used a video to help add a dashing mechanic into the player, I originally wanted to work on it on myself however I ran into the issue that if the player isnt moving in a direction when jumping they wont be able to dash anywhere. With the video I was able alter the code to be better as well as allow the player to dash even if they aren't moving, all through different variables being put into launch character.
+
+Example of the Air Dash code:
+
+![](images/Airdash.png)
+
+The Video I used as help:
+
+Unreal Engine 5 Tutorial - Air Dash - YouTube (s.d.) At: https://www.youtube.com/watch?v=eTG0fmNsRBA&list=PLAb6tdiMqTow&index=2 (Accessed  29/11/2026).
+
+I then also worked on a wall jumping mechanic, i initially tried to recreate how I have done wall jumping in previous games of mine where it slows down the player when the player's line trace overlaps with a newly created trace channel called wall jump (so you can assign what walls you want to be able to wall jump off of) and it will launch the player if they jump again. However the wall jumping I had originally only launched the player upwards and I wanted to wall jumping to want launch the player forwards or towards a new wall, instead of just up and I found that it was pretty confusing. I found a video to help me with altering the code to launch the player how I want to instead of just upwards.
+
+Example of the Wall Jump:
+
+![](images/Walljumpcode.png)
+
+The video I used as help:
+
+WALL JUMP in 5 Minutes | Unreal Engine 5.6 (BLACK OPS 7) - YouTube (s.d.) At: https://www.youtube.com/watch?v=fl1FuoawDB8&list=PLAb6tdiMqTow&index=14 (Accessed  29/11/2026).
+
+### Rail grinding
+
+
 - Rail grinding, the original version, how i wanted to do physics based, the new rail grinding and how i did it automated instead. Reverse rails, and circle rails
 - Death plane
 - Timer and the health bar
 - Save points, checkpoints
 - Exploration of the mobile controls in different test files to learn that there's a built in system to make it easier and connect button presses to different mechanics
-- Dashing mechanic
 - Tried to target lock but the videos i used didnt give me the desired effect i wanted so i gave up
 - Health display
 
