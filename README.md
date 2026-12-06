@@ -171,18 +171,45 @@ WALL JUMP in 5 Minutes | Unreal Engine 5.6 (BLACK OPS 7) - YouTube (s.d.) At: ht
 
 ### Rail grinding
 
+Inspired by Sonic Adventure 2 I wanted to include rail grinding into my game, I initially wanted to make the rail grinding physics based like in Sonic adventure 2 to make it more engaging however every tutorial I found to help me only explained how to make the rail automatic. 
+
+I initiatly used these series of tutorials for the rail grinding:
+
+Unreal Engine 5 Tutorial - Rial Grinding Part 2: Movement on Rail - YouTube (s.d.) At: https://www.youtube.com/watch?v=_Zs68xTfzgM&list=PLAb6tdiMqTow&index=16 (Accessed  29/11/2026).
+
+Unreal Engine 5 Tutorial - Rail Grinding Part 3: Leaving the Rail - YouTube (s.d.) At: https://www.youtube.com/watch?v=E-8axncioWc&list=PLAb6tdiMqTow&index=17 (Accessed  29/11/2026).
+
+Unreal Engine 5 Tutorial - Rail Grinding Part 1: Making a Spline Rail - YouTube (s.d.) At: https://www.youtube.com/watch?v=KLhWs-nPyA8&list=PLAb6tdiMqTow&index=15 (Accessed  29/11/2026).
+
+However went wanting to make the rail grinding even more interesting with looping rails and reversing rails and I was unable to do so with the way the rails were created in this tutorial so I pivoted to a different tutorials instead. 
+
+(46) How to Make a Grind Rail 2 | #ue5 - YouTube (s.d.) At: https://www.youtube.com/watch?v=SNngF2n_j4g&list=PLAb6tdiMqTow&index=33 (Accessed  29/11/2026).
+
+(46) How to Make a Grind Rail - Ratchet & Clank Inspired | Unreal Engine - YouTube (s.d.) At: https://www.youtube.com/watch?v=mpdDmM-a3Mk&list=PLAb6tdiMqTow&index=34 (Accessed 29/11/2026).
+
+You Should Be Using Spline Meshes | Unreal Engine 5 - Youtube (s.d) At: https://www.youtube.com/watch?v=qfkeXrKdy7g (Accessed 29/11/2026)
+
+Thankfully upon reviewing their very first video on splines the way the other tutorial taught on how to make the rail spline mesh itself was the same so I didnt have to alter much, but I altered the way the player interacts with the rail, goes down it and the way the rail behaves as provided by the tutorials. The player when jumping will create a line trace that reacts when hitting against the unique trace channel of rail and then lock the player to the spline. The player's mesh gets altered to go up onto the rail, and then the player is moved down the spline mesh until the end. When the player jumps off the rail their mesh gets moved down so that they can be flat on the floor again without any issueS. With the tutorials I was then able to make it so the player can go round on a looped rail as well as reverse the direction the player is going the rail. I then altered the tutorial way of reversing the rail direction by triggering it if the player colides with a separate block that changes that rail's direction. In the coliding block I made the bp_rail exposable so within the level I could assign which rail the blocks would reverse. 
+
+I had a major issue with the rail where when the player jumped off they would randomly phase into the rail, which we diagnosed has to be something to do with the rail collision and the fact that the player's mesh gets altered to lower after jumping off the rail. After spending a long time trying to fix this, embarrassing the fix was in the video for the looping and reversing tutorial which I didnt notice, it was to turn off the collision of the rail very briefly upon jumping off to avoid the issue. 
+
+I then went onto create my own rail model in blender, including making the uv mapping (having to fix the automatic uv map that blender gave me as it was not accurate) to replace the cylinders I was using with this new rail. However when changing the mesh to my rail it caused issues with collision and the spline mesh, so I decided to work around it by making the cylinder part that calculated the collision invisible and the rail be visible but do none of the collision calculation so that there would be no issues with the collision and spline. 
+
+### Death plane
+
+As my entire level design is suspended in the air I need a death plane to kill the player at a certain distance from all the platforming so that they can continue playing. I ran into an issue with this because confusingly the death plane was triggering even when I wasnt coliding with the collision box, further confusingly the fix was to change the collision trigger from overlap to on hit, and the issue disapeared and the death plane kills correctly, aka when the player hits the plane. 
+
+### Timer and Health 
 
 
-- Rail grinding, the original version, how i wanted to do physics based, the new rail grinding and how i did it automated instead. Reverse rails, and circle rails
-- Death plane
 - Timer and the health bar
 - Save points, checkpoints
 - Exploration of the mobile controls in different test files to learn that there's a built in system to make it easier and connect button presses to different mechanics
 - Tried to target lock but the videos i used didnt give me the desired effect i wanted so i gave up
 - Health display
+- Pushing blocks
 
 
-[Ofc show all the youtube tutorials i used]
 
 ## What could have been done better
 
@@ -231,3 +258,5 @@ WALL JUMP in 5 Minutes | Unreal Engine 5.6 (BLACK OPS 7) - YouTube (s.d.) At: ht
 (46) How To Implement Key Rebinding (Unreal Engine 5 Tutorial) - YouTube (s.d.) At: https://www.youtube.com/watch?v=iUj7VUBVHKM&list=PLAb6tdiMqTow&index=39 (Accessed  29/11/2026).
 
 (46) Convert Any Animation to In-Place in Unreal Engine – Generic Root Motion Fix Tutorial - YouTube (s.d.) At: https://www.youtube.com/watch?v=IgTR_jA1cFU&list=PLAb6tdiMqTow&index=3 (Accessed  29/11/2026).
+
+You Should Be Using Spline Meshes | Unreal Engine 5 - Youtube (s.d) At: https://www.youtube.com/watch?v=qfkeXrKdy7g (Accessed 29/11/2026)
