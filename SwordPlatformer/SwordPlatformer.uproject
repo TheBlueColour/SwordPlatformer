@@ -1,8 +1,18 @@
 {
 	"FileVersion": 3,
-	"EngineAssociation": "5.8",
+	"EngineAssociation": "{DD7882D6-4E6F-FDC5-A89B-E38FA74AF65C}",
 	"Category": "",
 	"Description": "",
+	"Modules": [
+		{
+			"Name": "SwordPlatformer",
+			"Type": "Runtime",
+			"LoadingPhase": "Default",
+			"AdditionalDependencies": [
+				"Engine"
+			]
+		}
+	],
 	"Plugins": [
 		{
 			"Name": "ModelingToolsEditorMode",

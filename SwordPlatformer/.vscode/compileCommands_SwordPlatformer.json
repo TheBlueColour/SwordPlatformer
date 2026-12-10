@@ -1,0 +1,18 @@
+[
+	{
+		"file": "C:\\Users\\2506784\\Documents\\GitHub\\SwordPlatformer\\SwordPlatformer\\Source\\SwordPlatformer\\MyBlueprintFunctionLibrary.cpp",
+		"arguments": [
+			"C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx64\\x64\\cl.exe",
+			"@C:\\Users\\2506784\\Documents\\GitHub\\SwordPlatformer\\SwordPlatformer\\.vscode\\compileCommands_SwordPlatformer\\SwordPlatformer.0.rsp"
+		],
+		"directory": "C:\\Epic Games\\5.8\\Engine\\Source"
+	},
+	{
+		"file": "C:\\Users\\2506784\\Documents\\GitHub\\SwordPlatformer\\SwordPlatformer\\Source\\SwordPlatformer\\SwordPlatformer.cpp",
+		"arguments": [
+			"C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx64\\x64\\cl.exe",
+			"@C:\\Users\\2506784\\Documents\\GitHub\\SwordPlatformer\\SwordPlatformer\\.vscode\\compileCommands_SwordPlatformer\\SwordPlatformer.0.rsp"
+		],
+		"directory": "C:\\Epic Games\\5.8\\Engine\\Source"
+	}
+]
