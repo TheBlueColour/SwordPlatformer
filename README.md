@@ -201,14 +201,29 @@ As my entire level design is suspended in the air I need a death plane to kill t
 
 ### Timer and Health 
 
-Using the weekly tasks we did 
+Using one of the weekly tasks we did I recreated the timer from them into this game, where it simply increases every delta seconds and displays on screen as a widget, pausing when the game is paused and saving at the end of a stage to be displayed on the ending screen and calculated to what score the player will receive. I also used this video to make a health progress bar instead of a numbered health bar as I usually do:
 
-- Timer and the health bar
-- Save points, checkpoints
-- Exploration of the mobile controls in different test files to learn that there's a built in system to make it easier and connect button presses to different mechanics
+How To Create a Health and Damage System With a Health Bar in Unreal Engine 5 - YouTube (s.d.) At: https://www.youtube.com/watch?v=Xnc_JxX6hkc&t=1s (Accessed  13/12/2026).
+
+
+
+### Save Points/Checkpoints
+
+Once again I used what I learnt during my weekly tasks into this game, being the save and load system. I wanted two different savings happening in my game, save points of if the player has beaten level 1 so they can access level 2 as well as checkpoints within the level that respawn the player at them instead of having to replay the entire game when they die. An issue arised with this because I could not use the same save blueprint for both of these, so both saving mechanics are separated. I created the save system I used in my weekly task where it saves once the player finish level 1 a boolean that whenever the game opens it loads that save to check if they have beaten level 1, the player can also choose to delete that safe files. Checkpoints get triggered when the player walks onto them, it saves the players transform into the save blueprint and so when the player dies it gets loaded and the player gets teleported to it, each checkpoint overrides each other and can only be used once per level. I added an "on end play" node that deletes the save file of the checkpoint so the player wont begin the stage at the latest checkpoint they got but rather at the start of the level like they should spawn. 
+
+### Mobile controls
+
+Luckily there's a built in system for mobile controls for the game, called the mobile touch interface that you apply in the project settings, in there I created all the buttons and joysticks for all the mechanics, movement and pausing, by connecting it to the correct inputs. 
+
+### Health Display
+
+
+
 - Tried to target lock but the videos i used didnt give me the desired effect i wanted so i gave up
 - Health display
 - Pushing blocks
+- settings menu
+- pole
 
 
 
@@ -261,3 +276,6 @@ WALL JUMP in 5 Minutes | Unreal Engine 5.6 (BLACK OPS 7) - YouTube (s.d.) At: ht
 (46) Convert Any Animation to In-Place in Unreal Engine – Generic Root Motion Fix Tutorial - YouTube (s.d.) At: https://www.youtube.com/watch?v=IgTR_jA1cFU&list=PLAb6tdiMqTow&index=3 (Accessed  29/11/2026).
 
 You Should Be Using Spline Meshes | Unreal Engine 5 - Youtube (s.d) At: https://www.youtube.com/watch?v=qfkeXrKdy7g (Accessed 29/11/2026)
+
+(49) How To Create a Health and Damage System With a Health Bar in Unreal Engine 5 - YouTube (s.d.) At: https://www.youtube.com/watch?v=Xnc_JxX6hkc&t=1s (Accessed  13/12/2026).
+
