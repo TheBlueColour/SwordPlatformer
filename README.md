@@ -191,13 +191,55 @@ You Should Be Using Spline Meshes | Unreal Engine 5 - Youtube (s.d) At: https://
 
 Thankfully upon reviewing their very first video on splines the way the other tutorial taught on how to make the rail spline mesh itself was the same so I didnt have to alter much, but I altered the way the player interacts with the rail, goes down it and the way the rail behaves as provided by the tutorials. The player when jumping will create a line trace that reacts when hitting against the unique trace channel of rail and then lock the player to the spline. The player's mesh gets altered to go up onto the rail, and then the player is moved down the spline mesh until the end. When the player jumps off the rail their mesh gets moved down so that they can be flat on the floor again without any issueS. With the tutorials I was then able to make it so the player can go round on a looped rail as well as reverse the direction the player is going the rail. I then altered the tutorial way of reversing the rail direction by triggering it if the player colides with a separate block that changes that rail's direction. In the coliding block I made the bp_rail exposable so within the level I could assign which rail the blocks would reverse. 
 
+Coliding with Rail:
+
+![](images/Screenshot%202026-12-14%20211316.png)
+![](images/Screenshot%202026-12-14%20211324.png)
+
+Jump off Rail:
+![](images/Screenshot%202026-12-14%20211341.png)
+
+The line trace to make sure you're on a rail:
+
+![](images/Screenshot%202026-12-14%20211347.png)
+
+Moving on the rail:
+
+![](images/Screenshot%202026-12-14%20211354.png)
+
+The Grinding:
+
+![](images/Screenshot%202026-12-14%20211411.png)
+
+Choose for the blocks which rail to reverse:
+
+![](images/Screenshot%202026-12-14%20211543.png)
+
+
 I had a major issue with the rail where when the player jumped off they would randomly phase into the rail, which we diagnosed has to be something to do with the rail collision and the fact that the player's mesh gets altered to lower after jumping off the rail. After spending a long time trying to fix this, embarrassing the fix was in the video for the looping and reversing tutorial which I didnt notice, it was to turn off the collision of the rail very briefly upon jumping off to avoid the issue. 
 
+Fixed Rail Grinding:
+
+![](images/Rail-Grinding.gif)
+
+Taking a rail back and forth by the block reversing the rail:
+
+![](images/Rail-back-n-forth.gif)
+
 I then went onto create my own rail model in blender, including making the uv mapping (having to fix the automatic uv map that blender gave me as it was not accurate) to replace the cylinders I was using with this new rail. However when changing the mesh to my rail it caused issues with collision and the spline mesh, so I decided to work around it by making the cylinder part that calculated the collision invisible and the rail be visible but do none of the collision calculation so that there would be no issues with the collision and spline. 
+
+The rail I made in blender:
+
+![](images/Screenshot%202026-12-14%20211611.png)
+
 
 ### Death plane
 
 As my entire level design is suspended in the air I need a death plane to kill the player at a certain distance from all the platforming so that they can continue playing. I ran into an issue with this because confusingly the death plane was triggering even when I wasnt coliding with the collision box, further confusingly the fix was to change the collision trigger from overlap to on hit, and the issue disapeared and the death plane kills correctly, aka when the player hits the plane. 
+
+The fixed death:
+
+![](images/Death.gif)
 
 ### Timer and Health 
 
@@ -205,29 +247,251 @@ Using one of the weekly tasks we did I recreated the timer from them into this g
 
 How To Create a Health and Damage System With a Health Bar in Unreal Engine 5 - YouTube (s.d.) At: https://www.youtube.com/watch?v=Xnc_JxX6hkc&t=1s (Accessed  13/12/2026).
 
+Timer:
 
+![](images/Screenshot%202026-12-14%20211739.png)
+
+The health:
+
+![](images/Screenshot%202026-12-14%20211821.png)
+
+The health bar:
+
+![](images/Screenshot%202026-12-14%20211838.png)
+
+Example of the timer:
+
+![](images/Timer.gif)
 
 ### Save Points/Checkpoints
 
 Once again I used what I learnt during my weekly tasks into this game, being the save and load system. I wanted two different savings happening in my game, save points of if the player has beaten level 1 so they can access level 2 as well as checkpoints within the level that respawn the player at them instead of having to replay the entire game when they die. An issue arised with this because I could not use the same save blueprint for both of these, so both saving mechanics are separated. I created the save system I used in my weekly task where it saves once the player finish level 1 a boolean that whenever the game opens it loads that save to check if they have beaten level 1, the player can also choose to delete that safe files. Checkpoints get triggered when the player walks onto them, it saves the players transform into the save blueprint and so when the player dies it gets loaded and the player gets teleported to it, each checkpoint overrides each other and can only be used once per level. I added an "on end play" node that deletes the save file of the checkpoint so the player wont begin the stage at the latest checkpoint they got but rather at the start of the level like they should spawn. 
 
+Loading if a save already exists:
+
+![](images/Screenshot%202026-12-14%20211918.png)
+
+Load save in settings:
+
+![](images/Screenshot%202026-12-14%20230826.png)
+
+
 ### Mobile controls
 
 Luckily there's a built in system for mobile controls for the game, called the mobile touch interface that you apply in the project settings, in there I created all the buttons and joysticks for all the mechanics, movement and pausing, by connecting it to the correct inputs. 
 
+Mobile touch controls:
+
+![](images/Screenshot%202026-12-14%20230911.png)
+
 ### Health Display
 
+I wanted to make the boss health display above the boss so I used this tutorial as help:
+
+How to Make a Floating Healthbar | Unreal Engine 5 Tutorial - YouTube (s.d.) At: https://www.youtube.com/watch?v=d49NSGcbLek&list=PLAb6tdiMqTow&index=44 (Accessed  29/11/2026).
+
+I altered that code slightly so that the health of the boss only displays when you hit them for the first time, not respawns everytime the player hits them, though it does update every single the player hits the boss. I tried to reuse this code for a turret to show the time between each time the turret shoots but I was unable to consistantly update the timer without it breaking so I removed it.
+
+Health being displayed above boss:
+
+![](images/BossHealth.gif)
+
+### Pole
+
+I was inspired by Sonic Unleashed and the way Sonic can latch onto a pole and shuffle and jump off it to add this mechanic into my own game, I searched up a tutorial to help guide me: 
+
+How To Move On Poles (Part 1: Movement) | Unreal Engine 5 - YouTube (s.d.) At: https://www.youtube.com/watch?v=vF09iTfHUWs&t=1497s (Accessed  14/12/2026).
+
+It is similar with checking for a unique pole trace and stopping the player's movement when they colide with it, however instead of automatically sending the player up or down the pole, it checks for if a button is down like "W" it will set the players location up the pole (or down with "S"), it will do the same system with turning right and left around the pole. With then making sure that the player is turned towards the pole as they rotate around it. Just like with wall jumping or the rail if the player jumps they will be set back to walking mode and launched off the pole.
+
+I had a major issue where because the pole mechanics didnt register mobile joystick controls as the pole specifically looked for keyboard controls but i couldnt have the pole mechanics look for the input the joystick was connected to either as the joystick wasnt broken down into up, down, left, right. Unfortunately the way I had to go around this was by making four buttons on the mobile touch controls that had inputs to d-pad up, down, left, right that the pole mechanics look for along with the keyboards inputs. If I had more time I would have prefer to working this into the joystick or having the buttons appear as a seperate control only when you are on the pole. 
+
+Climb Pole:
+
+![](images/Screenshot%202026-12-14%20231058.png)
+
+Moving on pole:
+
+![](images/Screenshot%202026-12-14%20231113.png)
+
+![](images/Screenshot%202026-12-14%20231137.png)
+
+Pole jump:
+
+![](images/Screenshot%202026-12-14%20231146.png)
+
+Face pole:
+
+![](images/Screenshot%202026-12-14%20231152.png)
+
+Pole working with keyboard controls:
+
+![](images/PoleKeyboard.gif)
+
+Pole working with the mobile buttons:
+
+![](images/Polemobile.gif)
+
+### Turrets
+
+I wanted to add a simpler enemy so using a tutorial I found I worked on a turret enemy:
+
+(46) How to Make a Simple Turret in Unreal Engine 5 - YouTube (s.d.) At: https://www.youtube.com/watch?v=x5k1gcJ7zi8&list=PLAb6tdiMqTow&index=37 (Accessed  29/11/2026).
+
+The turret has a sight component that when it sees the player it will shoot a projectile at the player ever few seconds. I tried to alter it so that the turret can forget that the player is there that the tutorial didnt do, but it kept breaking the turret not to shoot at all so I had to settle on the turret forever remembering the player is there. Though I did add additional collision so that the turret can see and turn around towards the player from one behind. 
+
+Shooting projectile on seeing player:
+
+![](images/Screenshot%202026-12-14%20232119.png)
+
+The turret and it's collisions to turn around:
+
+![](images/Screenshot%202026-12-14%20232133.png)
+
+### Settings
+
+I added a settings menu that uses a third type of save blueprint to save the volume of the music and sfx, so that it can set the same volume within the entire game and even when you leave. With the help of this tutorial:
+
+(46) How To Make A Volume Audio Setting Menu In Unreal Engine 5 ( With Save and Load ) - YouTube (s.d.) At: https://www.youtube.com/watch?v=6wgDg-Eivf4&list=PLAb6tdiMqTow&index=40 (Accessed  29/11/2026).
+
+As well as I added a way for the player to change the resolution using my method from the weekly tasks, as well as the quality of the game. By collecting all the resolutions and cycling through them allowing the player to choose what resolution they want before clicking apply, and changing the quality through the nodes provided.
+
+I also added a way for the player to change the keybind, which automatically saves itself between the game, using this tutorial:
+
+How To Implement Key Rebinding (Unreal Engine 5 Tutorial) - YouTube (s.d.) At: https://www.youtube.com/watch?v=iUj7VUBVHKM&list=PLAb6tdiMqTow&index=39 (Accessed  29/11/2026).
+
+Resolution:
+
+![](images/Resolution%20Switching.gif)
+
+The sound and keybinds working:
+
+![](images/Settingspart1.gif)
+![](images/Settingspart2.gif)
+
+### Pushing blocks
+
+I added a puzzle where the player is required to push in the block to the correct section, by using this tutorial:
+
+(2) Unreal Engine 5 Tutorial - Pushing Blocks Part 1: Moving - YouTube (s.d.) At: https://www.youtube.com/watch?v=7yIbZWElJU4&list=PLAb6tdiMqTow&index=43 (Accessed  14/12/2026).
+
+When the player colides with the block, it pauses their movement and connects them to the block and then does a timeline where it moves the player and the block in the direction the player is pushing. In the video the person made the block move really slowly by capping the timeline off at a second, but that made the puzzle really long to complete however when I sped it up to ten seconds which felt better with the movement, the collision didnt span for a long enough time to stop the player from coliding with walls. I also generally had to move the collision down from where the tutorial guy put it as it didnt clear everything infront of the block. I instead changed it so the collision check is a timer set event so that the box trace is triggered every second during the animation. I then had to somehow alter this so that the player can stop pushing when they hit a wall as currently the animation continued to play while hitting the wall, it didnt go into the wall but it didnt let off the player. I connected, on collision to stopping the timeline and then had it end the timer event as not ending the timer event caused the jumping of the player to stop working. 
+
+When a block is pushed it, it updates an integer in a shared blueprint that checks if the integer is 2 (both blocks pushed in), it makes the door disapear to the boss arena. I made sure that the blocks lock their movement once they are in the correct spot. Despite the collision, sometimes the block would collide into the walls anyways so I added a mechanic where the player hits the block it will reset back to the original position it was in so they arent softlocked. 
+
+Block pushing code:
+
+![](images/Screenshot%202026-12-14%20232458.png)
+![](images/Screenshot%202026-12-14%20232508.png)
+
+Stop push:
+
+![](images/Screenshot%202026-12-14%20232520.png)
+
+The set time event I created to continiously make box trace:
+
+![](images/Screenshot%202026-12-14%20232538.png)
+
+The timeline:
+
+![](images/Screenshot%202026-12-14%20232547.png)
+![](images/Screenshot%202026-12-14%20232616.png)
+
+Clearing and Invalidating the handle:
+
+![](images/Screenshot%202026-12-14%20232604.png)
+
+### Additional things that I added 
+
+The game also contains green sparkles that heal the player, I used this tutorial to remind myself where to make the sparkles:
+
+(46) UE5 l Sparkling Particle l Niagara VFX Tutorial l Unreal Engine 5 - YouTube (s.d.) At: https://www.youtube.com/watch?v=pLTqtM-D0ZU&list=PLAb6tdiMqTow&index=11 (Accessed  29/11/2026).
+
+![](images/Screenshot%202026-12-14%20232651.png)
+
+As well as moving blocks that spin in different directions with intertomovement and int changes what type of spinning it will have in the world.
+
+(46) How To Make & Trigger A Moving Platform | Unreal Engine 5 Tutorial - YouTube (s.d.) At: https://www.youtube.com/watch?v=g9aJtZURFug&list=PLAb6tdiMqTow&index=36 (Accessed  29/11/
+2026).
+
+![](images/SpinningPlatforms.gif)
+
+And springs that shoot the player up, the value is a editorable value so that every spring in the world can have a different value to how far it will fling the player.
+
+The spring:
+
+![](images/Screenshot%202026-12-14%20232725.png)
+
+I added a puzzle where there are six different poles and when the player hits one pole it will light up or turn off and also affect the other two pole next to it to turn off or on, when all poles are lit up the door opens. 
+
+![](images/Screenshot%202026-12-14%20232800.png)
+
+The poles turning off and on:
+
+![](images/Screenshot%202026-12-14%20232818.png)
+![](images/Screenshot%202026-12-14%20232811.png)
 
 
-- Tried to target lock but the videos i used didnt give me the desired effect i wanted so i gave up
-- Health display
-- Pushing blocks
-- settings menu
-- pole
+I added question marks that when the player walks into their collision they source text from a data table I created and a specific row (I assign which row it can take in when placing down the question mark) and it will tell the player how to play the game at different points of the level in the first level.
 
+![](images/Screenshot%202026-12-14%20232849.png)
+
+Sending the row name to the widget:
+
+![](images/Screenshot%202026-12-14%20232858.png)
+
+Widget getting the info from that row:
+
+![](images/Screenshot%202026-12-14%20232941.png)
+
+Data table:
+
+![](images/Screenshot%202026-12-14%20233246.png)
+
+(2) Unreal Engine 5 - How to Create and Use Data Tables (BASICS!) - YouTube (s.d.) At: https://www.youtube.com/watch?v=Mb2iWvDxXNk&t=500s (Accessed  14/12/2026).
+
+I moddelled the question mark, the cloud models and the the turret arena in level 2 all by myself within the unreal modeller. 
 
 
 ## What could have been done better
+
+I could have fixed some of the issues better with more time, like the boss health display, and the pole movement being intergrated with the pole movement. I wanted to add target locking to the boss fights to let the player focus on an enemy while attacking it but I was unable to figure out how to do it unfortunately. I would have loved to flesh out further the boss fights, giving the boss more attacks, more unique dodgings and behaviours from the basic ones they have now. As well as I wish I could have fully fixed the sword swinging animation to not move awkwardly.
+
+## Assets
+
+BLUE MUSHROOM - Fab - by NathoSteveo at: https://fab.com/s/6bd09ec49535
+
+![](images/Screenshot%202026-12-14%20223122.png)
+
+Sword - Fab - by Quixel Megascanes at: https://fab.com/s/2a945a931b52
+
+![](images/Screenshot%202026-12-14%20223106.png)
+
+### All the different sword swings:
+
+Sword and Shield Attack - Mixamo (s.d.) At: https://www.mixamo.com/#/?page=2&query=sword (Accessed  14/12/2026).
+
+![](images/Screenshot%202026-12-14%20214455.png)
+![](images/Screenshot%202026-12-14%20214503.png)
+
+
+Sword and Shield Slash - Mixamo (s.d.) At: https://www.mixamo.com/#/?page=2&query=sword (Accessed  14/12/2026).
+
+![](images/Screenshot%202026-12-14%20214517.png)
+![](images/Screenshot%202026-12-14%20214234.png)
+
+Sword and Shield Slash - Mixamo (s.d.) At: https://www.mixamo.com/#/?page=2&query=sword (Accessed  14/12/2026). (It's a different one to the previous)
+
+![](images/Screenshot%202026-12-14%20214509.png)
+![](images/Screenshot%202026-12-14%20214148.png)
+
+
+Sword and Shield Attack - Mixamo (s.d.) At: https://www.mixamo.com/#/?page=2&query=sword (Accessed  14/12/2026). (It's a different one to the previous as well)
+
+![](images/Screenshot%202026-12-14%20214513.png)
+![](images/Screenshot%202026-12-14%20214459.png)
+
+
 
 ## Sources
 
@@ -279,3 +543,8 @@ You Should Be Using Spline Meshes | Unreal Engine 5 - Youtube (s.d) At: https://
 
 (49) How To Create a Health and Damage System With a Health Bar in Unreal Engine 5 - YouTube (s.d.) At: https://www.youtube.com/watch?v=Xnc_JxX6hkc&t=1s (Accessed  13/12/2026).
 
+How To Move On Poles (Part 1: Movement) | Unreal Engine 5 - YouTube (s.d.) At: https://www.youtube.com/watch?v=vF09iTfHUWs&t=1497s (Accessed  14/12/2026).
+
+(2) Unreal Engine 5 Tutorial - Pushing Blocks Part 1: Moving - YouTube (s.d.) At: https://www.youtube.com/watch?v=7yIbZWElJU4&list=PLAb6tdiMqTow&index=43 (Accessed  14/12/2026).
+
+(2) Unreal Engine 5 - How to Create and Use Data Tables (BASICS!) - YouTube (s.d.) At: https://www.youtube.com/watch?v=Mb2iWvDxXNk&t=500s (Accessed  14/12/2026).
