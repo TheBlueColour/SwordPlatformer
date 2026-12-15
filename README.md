@@ -70,7 +70,7 @@ Hoyoverse, September 28th 2020 till the present
 
 My main inspiration for the controls was Genshin as Genshin is a very large and extensive game with plentiful of different controls and menus. When playign the game as one character, on screen you have 10 different menus you can access, the chat, the moving joystick, 3 different attack buttons, a jumping button and sprinting button, as well as an item button and the choice to switch between characters on the side. Thats alot of buttons to fit onto just one mobile screen, nothing can compete with each other, get in the way of other buttons and it has to be intutive to the player on what to click and yet, it works. 
 
-![](images/genshinmenuexample.png)
+![](images/Screenshot%202026-12-15%20155358.png)
 
 Everything on screen is accessible, the menus are small at the top with indicative icons, the characters are on the right which allows the player to switch between characters quickly with the same hand that you would then click attack buttons or the running buttons, allowing your other hand to be entire dedicated to movement. It's able to display everything clearly despite the sheer amount of ui elements there has to be for such a complicated game and this really inspired me on how to work around having multiple buttons for my game and how to organise the buttons so they are accessible while having more mechanics than average. 
 
@@ -150,6 +150,8 @@ Smart Enemy AI | (Part 4: EQS) | Tutorial in Unreal Engine 5 (UE5) - YouTube (s.
 ### Player mechanics
 
 I used a video to help add a dashing mechanic into the player, I originally wanted to work on it on myself however I ran into the issue that if the player isnt moving in a direction when jumping they wont be able to dash anywhere. With the video I was able alter the code to be better as well as allow the player to dash even if they aren't moving, all through different variables being put into launch character.
+
+Unfortunately this mechanic doesnt work well with mobile controls, the air dush button just doesnt work so I removed it from the mobile controls to not confuse players. Its not an issue at all because the air dash isnt required to beat the stages anyway. 
 
 Example of the Air Dash code:
 
