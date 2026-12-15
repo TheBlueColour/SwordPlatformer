@@ -494,7 +494,6 @@ Sword and Shield Attack - Mixamo (s.d.) At: https://www.mixamo.com/#/?page=2&que
 ![](images/Screenshot%202026-12-14%20214459.png)
 
 
-
 ## Sources
 
 All the videos:
