@@ -461,13 +461,16 @@ I could have fixed some of the issues better with more time, like the boss healt
 
 ## Assets
 
-BLUE MUSHROOM - Fab - by NathoSteveo at: https://fab.com/s/6bd09ec49535
+BLUE MUSHROOM - BLUE MUSHROOM | Fab (s.d.) At: https://www.fab.com/listings/0ef51560-8e48-4a2e-8e48-bd20cdca6c8e (Accessed  16/12/2026).
 
 ![](images/Screenshot%202026-12-14%20223122.png)
 
-Sword - Fab - by Quixel Megascanes at: https://fab.com/s/2a945a931b52
+Sword model - Sword | Fab (s.d.) At: https://www.fab.com/listings/5fe82d66-eaac-48e0-899d-1fedacdf409a (Accessed  16/12/2026).
 
-![](images/Screenshot%202026-12-14%20223106.png)
+Fix picture it was wrong:
+![]()
+
+Knight Model (because it was only compatible with 5.7 it also downloaded 5.7 Manny and Quinn models)/The entire CR Folder in the Content - [CR] [LQ] Modular 012 Grian08 | Fab (s.d.) At: https://www.fab.com/listings/7707e086-797a-43f0-be58-8b6ab423b19b (Accessed  16/12/2026).
 
 ### All the different sword swings:
 
@@ -492,6 +495,8 @@ Sword and Shield Attack - Mixamo (s.d.) At: https://www.mixamo.com/#/?page=2&que
 
 ![](images/Screenshot%202026-12-14%20214513.png)
 ![](images/Screenshot%202026-12-14%20214459.png)
+
+Ninja Idle - Mixamo (s.d.) At: https://www.mixamo.com/#/?page=2&query=sword (Accessed  14/12/2026). 
 
 
 ## Sources
