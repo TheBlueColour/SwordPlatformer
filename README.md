@@ -504,7 +504,13 @@ Ninja Idle - Mixamo (s.d.) At: https://www.mixamo.com/#/?page=2&query=sword (Acc
 
 ### Sounds:
 
+Ambient Background Music (580516__szegvari__relax-ambient-sea-music-short): Freesound - Relax Ambient Sea Music Short by szegvari (s.d.) At: https://freesound.org/people/szegvari/sounds/580516/? (Accessed  17/12/2026).
 
+Sword Swing Sound effect (840717__nomagician__sword-swing-3): Freesound - Sword Swing 3 by Nomagician (s.d.) At: https://freesound.org/people/Nomagician/sounds/840717/ (Accessed  17/12/2026).
+
+Projectile Shot Sound effect (654375__njjjjjjjjjjjjjjjjjjjjjjjj__single-gunshot): Freesound - Single Gunshot.wav by njjjjjjjjjjjjjjjjjjjjjjjj (s.d.) At: https://freesound.org/people/njjjjjjjjjjjjjjjjjjjjjjjj/sounds/654375/ (Accessed  17/12/2026).
+
+Block Pushing Sound Effect (530988__patchytherat__moving-stone-platform): Freesound - moving stone platform.wav by patchytherat (s.d.) At: https://freesound.org/people/patchytherat/sounds/530988/ (Accessed  17/12/2026).
 
 ## Sources
 
