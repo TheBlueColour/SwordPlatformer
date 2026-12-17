@@ -467,12 +467,13 @@ BLUE MUSHROOM - BLUE MUSHROOM | Fab (s.d.) At: https://www.fab.com/listings/0ef5
 
 Sword model - Sword | Fab (s.d.) At: https://www.fab.com/listings/5fe82d66-eaac-48e0-899d-1fedacdf409a (Accessed  16/12/2026).
 
-Fix picture it was wrong:
-![]()
+![](images/Screenshot%202026-12-16%20210239.png)
 
 Knight Model (because it was only compatible with 5.7 it also downloaded 5.7 Manny and Quinn models)/The entire CR Folder in the Content - [CR] [LQ] Modular 012 Grian08 | Fab (s.d.) At: https://www.fab.com/listings/7707e086-797a-43f0-be58-8b6ab423b19b (Accessed  16/12/2026).
 
-### All the different sword swings:
+![](images/Screenshot%202026-12-16%20210132.png)
+
+### Animations:
 
 Sword and Shield Attack - Mixamo (s.d.) At: https://www.mixamo.com/#/?page=2&query=sword (Accessed  14/12/2026).
 
@@ -497,6 +498,12 @@ Sword and Shield Attack - Mixamo (s.d.) At: https://www.mixamo.com/#/?page=2&que
 ![](images/Screenshot%202026-12-14%20214459.png)
 
 Ninja Idle - Mixamo (s.d.) At: https://www.mixamo.com/#/?page=2&query=sword (Accessed  14/12/2026). 
+
+![](images/Screenshot%202026-12-16%20202634.png)
+![](images/Screenshot%202026-12-16%20210118.png)
+
+### Sounds:
+
 
 
 ## Sources
